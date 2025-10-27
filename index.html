@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificação de Acesso - Virginia Fonseca</title>
+    <meta name="description" content="Complete a verificação de idade para acessar o conteúdo exclusivo">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(to bottom, #ffffff, #fef6f0);
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 768px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .profile-header {
+            text-align: center;
+            padding: 2rem 0 1rem;
+        }
+
+        .profile-header img {
+            max-width: 100%;
+            width: 100%;
+            max-width: 448px;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .warning-banner {
+            background: linear-gradient(to right, #f97316, #dc2626);
+            color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.2);
+        }
+
+        .warning-content {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .warning-icon {
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .warning-title {
+            font-size: 1.125rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-text {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .card p {
+            font-size: 1.125rem;
+            line-height: 1.75;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        strong {
+            font-weight: 700;
+            color: #f97316;
+        }
+
+        .price-card {
+            background: linear-gradient(135deg, #ffffff, #fef6f0);
+            border: 2px solid rgba(249, 115, 22, 0.5);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.15);
+        }
+
+        .price-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .price-label {
+            color: #666;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .price-amount {
+            font-size: 3.75rem;
+            font-weight: 900;
+            color: #f97316;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .price-badge {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.1);
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            border-radius: 9999px;
+            padding: 0.5rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-badge-text {
+            font-size: 0.875rem;
+            font-weight: bold;
+            color: #ea580c;
+        }
+
+        .refund-notice {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+        }
+
+        .refund-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #15803d;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(to right, #f97316, #ea580c);
+            color: white;
+            font-size: 1.25rem;
+            font-weight: bold;
+            padding: 1.25rem 2rem;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(249, 115, 22, 0.4);
+            background: linear-gradient(to right, #f97316, #ea580c);
+            opacity: 0.9;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .security-note {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid #e5e5e5;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .security-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .security-text {
+            font-size: 0.875rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .price-amount {
+                font-size: 3rem;
+            }
+
+            .cta-button {
+                font-size: 1.125rem;
+                padding: 1rem 1.5rem;
+            }
+
+            .trust-badges {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-header">
+        <img src="profile.png" alt="Virginia Fonseca" />
+    </div>
+
+    <div class="container">
+        <!-- Warning Banner -->
+        <div class="warning-banner">
+            <div class="warning-content">
+                <div class="warning-icon">⚠️</div>
+                <div>
+                    <div class="warning-title">
+                        ⚠️ Sem essa confirmação, o acesso ao conteúdo não será liberado.
+                    </div>
+                    <div class="warning-text">
+                        Esta é uma etapa obrigatória para garantir a segurança e verificação de idade.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explanation Card -->
+        <div class="card">
+            <p>
+                Para garantir a <strong>segurança</strong> e <strong>verificação de idade (18+)</strong>, é necessário concluir uma taxa única de liberação.
+            </p>
+            <p>
+                Essa medida impede acessos indevidos e garante que o material seja entregue com segurança.
+            </p>
+        </div>
+
+        <!-- Price Card -->
+        <div class="price-card">
+            <div class="price-header">
+                <div class="price-label">
+                    💰 Taxa de Liberação
+                </div>
+                <div class="price-amount">
+                    R$ 19,90
+                </div>
+                <div class="price-badge">
+                    <div class="price-badge-text">
+                        Única e Obrigatória
+                    </div>
+                </div>
+                <div class="refund-notice">
+                    <div class="refund-text">
+                        ✓ O valor será devolvido após confirmação
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://pagshoponline.com/checkout/cmh8jtjoy026910hsx67k0mik?offer=GYWQHAG" class="cta-button">
+                Confirmar Agora
+            </a>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <span>🛡️</span>
+                    <span>100% Seguro</span>
+                </div>
+                <div class="trust-badge">
+                    <span>✓</span>
+                    <span>Verificado</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Note -->
+        <div class="security-note">
+            <div class="security-header">
+                <span>🛡️</span>
+                <span>Proteção e Privacidade Garantidas</span>
+            </div>
+            <div class="security-text">
+                Seus dados são processados com total segurança. Esta verificação é necessária apenas uma vez para confirmar que você tem 18 anos ou mais.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
